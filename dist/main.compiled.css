@@ -5207,6 +5207,17 @@ html .layout .l-sidebar + .l-content{
   }
 }
 
+.l-header .block-system-header {
+  /* Take the whole first row below md so Search and Menu wrap together. */
+  flex: 1 0 100%;
+}
+
+@media (min-width: 768px) {
+  .l-header .block-system-header {
+    flex: 1 1 0%
+  }
+}
+
 .l-header .block-system-header >.block-content{
   display: flex;
   justify-content: space-between;
@@ -5216,8 +5227,11 @@ html .layout .l-sidebar + .l-content{
   flex-shrink: 1;
 }
 
-.l-header .block-system-main-menu{
+.l-header .block-system-main-menu {
+  /* A container class on this block is width: 100% and drops Menu onto its own row. */
   position: static;
+  width: auto;
+  max-width: none;
   flex-wrap: nowrap;
   align-self: flex-end;
 }

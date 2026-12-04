@@ -309,6 +309,12 @@ html .layout {
   .block-system-header {
     @apply flex-1 col-span-2;
     @apply md:min-h-10 md:px-0 md:pt-20 pb-10;
+    /* Take the whole first row below md so Search and Menu wrap together. */
+    flex: 1 0 100%;
+
+    @screen md {
+      flex: 1 1 0%;
+    }
 
     >.block-content {
       @apply flex justify-between;
@@ -319,7 +325,8 @@ html .layout {
   }
 
   .block-system-main-menu {
-    @apply md:w-full flex-nowrap self-end static;
+    /* A container class on this block is width: 100% and drops Menu onto its own row. */
+    @apply w-auto max-w-none md:w-full flex-nowrap self-end static;
     .menu-toggle-button {
       @apply md:hidden mb-0;
 
